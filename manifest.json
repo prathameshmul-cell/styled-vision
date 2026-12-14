@@ -1,0 +1,13 @@
+{
+  "name": "Eyewear Advisor",
+  "short_name": "Eyewear",
+  "description": "Browser-based eyewear style recommendations",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#101827",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AI-assisted eyewear style recommendations.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Eyewear Advisor</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">EA</div>
+    <div class="brand-copy">
+      <strong id="shopName">Eyewear Advisor</strong>
+      <span>Personalised style recommendations</span>
+    </div>
+    <button class="icon-button" id="settingsBtn" aria-label="Shop settings" title="Shop settings">⚙</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">OPTICAL STYLE CONSULTATION</p>
+      <h1>Find frames that complement your face.</h1>
+      <p class="muted">Take a clear, front-facing photo. The tool estimates facial proportions and suggests eyewear styles.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>1. Add a face photo</h2>
+          <p class="muted small">Use a front-facing image with good lighting and a neutral expression.</p>
+        </div>
+        <span class="step">01</span>
+      </div>
+
+      <div class="preview-wrap" id="previewWrap">
+        <div class="empty-state" id="emptyState">
+          <div class="face-icon">◎</div>
+          <strong>Your photo will appear here</strong>
+          <span>Keep the whole face visible and remove obstructions where possible.</span>
+        </div>
+        <img id="photoPreview" alt="Selected face preview" hidden>
+        <canvas id="overlayCanvas" hidden></canvas>
+        <video id="cameraVideo" autoplay playsinline muted hidden></video>
+      </div>
+
+      <div class="button-row">
+        <button class="button primary" id="cameraBtn">Use camera</button>
+        <label class="button secondary file-button" for="photoInput">Upload photo</label>
+        <input id="photoInput" type="file" accept="image/*" capture="user" hidden>
+      </div>
+      <div class="button-row" id="cameraControls" hidden>
+        <button class="button primary" id="captureBtn">Capture photo</button>
+        <button class="button secondary" id="stopCameraBtn">Cancel camera</button>
+      </div>
+      <p class="privacy-note"><span>●</span> Photo analysis runs in this browser. This prototype does not upload or save your photo.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>2. Choose eyewear</h2>
+          <p class="muted small">The recommendations will be tailored to your selection.</p>
+        </div>
+        <span class="step">02</span>
+      </div>
+      <div class="choice-grid">
+        <button class="choice selected" data-kind="spectacles">
+          <span class="choice-icon">▱</span>
+          <strong>Prescription glasses</strong>
+          <span>Everyday frames</span>
+        </button>
+        <button class="choice" data-kind="sunglasses">
+          <span class="choice-icon">◉</span>
+          <strong>Sunglasses</strong>
+          <span>Sunwear styles</span>
+        </button>
+      </div>
+      <button class="button primary full" id="analyseBtn" disabled>Analyse face and recommend styles</button>
+      <p class="status" id="status" role="status">Add a photo to begin.</p>
+    </section>
+
+    <section class="results panel" id="results" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR STYLE REPORT</p>
+          <h2>Recommended frame shapes</h2>
+        </div>
+        <span class="step">03</span>
+      </div>
+      <div class="face-result">
+        <div>
+          <span class="muted small">Estimated face shape</span>
+          <h3 id="faceShape">—</h3>
+        </div>
+        <span class="confidence" id="confidence">Estimate</span>
+      </div>
+      <p class="muted" id="faceExplanation"></p>
+      <div id="recommendations" class="recommendations"></div>
+      <div class="disclaimer">Style guidance only. This estimate is not a medical assessment and does not determine frame size, bridge fit, lens suitability or prescription requirements. Always check physical fit with the optician.</div>
+      <div class="button-row">
+        <button class="button secondary" id="printBtn">Print report</button>
+        <button class="button secondary" id="resetBtn">New customer</button>
+      </div>
+    </section>
+
+    <footer>
+      <span>Powered by browser-based facial landmark analysis</span>
+      <span class="footer-shop" id="footerShop">Eyewear Advisor</span>
+    </footer>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-head">
+        <h2>Shop branding</h2>
+        <button class="icon-button" value="cancel" aria-label="Close">×</button>
+      </div>
+      <label for="shopNameInput">Optical shop name</label>
+      <input id="shopNameInput" maxlength="40" placeholder="e.g. Royal Optics">
+      <p class="muted small">Prototype setting: saved only on this device. Central shop accounts and licence activation are not included yet.</p>
+      <button class="button primary full" id="saveShopBtn" value="default">Save shop name</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
